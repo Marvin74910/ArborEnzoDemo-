@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-950: #0f2a1f;
+  --color-forest: #1b4332;
+  --color-sage: #2d6a4f;
+  --color-sage-light: #52b788;
+  --color-mint: #d8f3dc;
+  --color-cream: #f8f9f5;
+  --color-ink: #1c1917;
+  --color-gold: #c9a227;
+  --color-wood: #8b5e34;
+  --color-sand: #efe9dd;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(28 25 23 / 0.04), 0 8px 24px -8px rgb(27 67 50 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(28 25 23 / 0.04), 0 20px 40px -12px rgb(27 67 50 / 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sage-light);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-[15px] font-semibold transition-all duration-200 active:scale-[0.98];
+}
+@utility btn-primary {
+  @apply btn bg-forest text-white shadow-soft hover:bg-sage hover:shadow-lift;
+}
+@utility btn-gold {
+  @apply btn bg-gold text-forest-950 shadow-soft hover:brightness-105 hover:shadow-lift;
+}
+@utility btn-outline {
+  @apply btn border border-forest/20 bg-white text-forest hover:border-forest/40 hover:bg-mint/40;
+}
+@utility btn-ghost-light {
+  @apply btn border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20;
+}
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-sage;
+}
+@utility section-title {
+  @apply mt-3 text-3xl font-extrabold text-forest sm:text-4xl;
+}
+@utility card {
+  @apply rounded-3xl border border-forest/10 bg-white shadow-soft;
+}
+@utility field {
+  @apply mt-1.5 block w-full rounded-xl border border-forest/15 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-stone-400 transition focus:border-sage focus:outline-none focus:ring-4 focus:ring-sage/15;
+}
+
+/* Motif feuillage léger utilisé en fond décoratif */
+.bg-leaves {
+  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.09) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
